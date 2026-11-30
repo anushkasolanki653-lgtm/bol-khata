@@ -1,0 +1,13 @@
+services:
+  bol-khata:
+    build: .
+    container_name: bol-khata
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_PATH: /data/bolkhata.db
+    volumes:
+      - bol_khata_data:/data
+    restart: unless-stopped
+volumes:
+  bol_khata_data:

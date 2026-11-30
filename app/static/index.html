@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bol Khata — Your digital udhaar book</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">ख</div><div><strong>Bol Khata</strong><small>YOUR DIGITAL LEDGER</small></div></div>
+    <div class="shop-label">YOUR SHOP</div><div class="shop-name">Shree General Stores</div>
+    <nav><a class="active" href="#dashboard">▦ &nbsp; Overview</a><a href="#customers">♙ &nbsp; Customers</a><a href="#activity">↗ &nbsp; Transactions</a></nav>
+    <div class="sidebar-note"><span class="live-dot"></span> Your records are saved locally</div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">MONDAY, YOUR BUSINESS AT A GLANCE</div><h1>Good day, Shopkeeper 👋</h1><p class="muted">Here's what's happening with your khata today.</p></div><button class="primary" onclick="openTransaction()">＋ Add transaction</button></header>
+    <section class="stats">
+      <article class="stat-card dark"><div class="stat-top"><span>Total udhaar outstanding</span><span class="stat-icon">₹</span></div><div class="stat-value" id="outstanding">₹0</div><div class="stat-foot">Across all customers</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Total credit given</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="credit">₹0</div><div class="stat-foot">Recorded udhaar</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Total repayments</span><span class="stat-icon blue">↙</span></div><div class="stat-value" id="payments">₹0</div><div class="stat-foot">Money received back</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Customers</span><span class="stat-icon gold">♙</span></div><div class="stat-value" id="customerCount">0</div><div class="stat-foot">In your khata</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel" id="customers"><div class="panel-heading"><div><h2>Customer khata</h2><p class="muted">Keep track of who owes what</p></div><button class="secondary" onclick="openCustomer()">＋ Add customer</button></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search customers..." oninput="renderCustomers()"></div><div class="customer-list" id="customerList"><div class="empty">Loading customers…</div></div></article>
+      <article class="panel voice-panel"><div class="voice-art"><div class="sound-ring">♫</div></div><div class="voice-tag">✦ HANDS-FREE KHATA</div><h2>Just say it.</h2><p class="muted">Add udhaar or record a payment using your voice. We'll prepare the entry for you to confirm.</p><button class="voice-button" id="voiceButton" onclick="startVoice()">🎙 &nbsp; Speak a transaction</button><p class="voice-hint" id="voiceHint">Try: “Ramesh 500 udhaar”</p><div class="voice-transcript" id="voiceTranscript"></div></article>
+    </section>
+    <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><h2>Recent transactions</h2><p class="muted">The latest entries in your book</p></div><span class="small-pill">LIVE LEDGER</span></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>DETAILS</th><th>DATE</th><th>TYPE</th><th class="right">AMOUNT</th></tr></thead><tbody id="transactionList"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section>
+    <footer>Bol Khata · A simpler way to keep your shop's books. <span>Prototype · Data stored in your local database</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="customerModal"><form class="modal" onsubmit="saveCustomer(event)"><button type="button" class="close" onclick="closeModal('customerModal')">×</button><div class="eyebrow">CUSTOMER BOOK</div><h2>Add a customer</h2><label>Customer name<input id="customerName" required maxlength="80" placeholder="e.g. Ramesh Patil"></label><label>Phone number <span class="muted">(optional)</span><input id="customerPhone" maxlength="20" placeholder="10-digit mobile number"></label><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('customerModal')">Cancel</button><button class="primary">Save customer</button></div></form></div>
+<div class="modal-backdrop" id="transactionModal"><form class="modal" onsubmit="saveTransaction(event)"><button type="button" class="close" onclick="closeModal('transactionModal')">×</button><div class="eyebrow">LEDGER ENTRY</div><h2>Add transaction</h2><label>Customer<select id="txCustomer" required></select></label><label>Entry type<select id="txKind"><option value="credit">Udhaar given (customer owes you)</option><option value="payment">Payment received</option></select></label><label>Amount in rupees<input id="txAmount" type="number" min="1" step="0.01" required placeholder="500"></label><label>Note <span class="muted">(optional)</span><input id="txNote" maxlength="200" placeholder="Groceries, monthly balance…"></label><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('transactionModal')">Cancel</button><button class="primary">Save entry</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
